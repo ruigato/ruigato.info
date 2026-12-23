@@ -974,6 +974,15 @@ button.tg-filter.tg-nav-font:active {
   color: #d1d1d1;
 }
 
+.pg-item-summary {
+  margin: 0;
+  padding: 8px 10px 10px;
+  background-color: #2d2d2d;
+  color: #d1d1d1;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 /* ——— Detalhe obra ——— */
 .work-detail-hero {
   margin: 0.5rem 0 1.25rem;

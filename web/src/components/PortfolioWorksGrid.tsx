@@ -14,6 +14,7 @@ type PortfolioWorksGridProps = {
   showThumbs?: boolean
   /** Liga à ficha com `?highlighted=1` para navegação anterior/seguinte só nas obras em destaque. */
   highlightedWorksNav?: boolean
+  descriptiveCardSlug?: string
 }
 
 function layoutSignature(works: Work[], showThumbs: boolean): string {
@@ -36,6 +37,7 @@ export function PortfolioWorksGrid({
   onMouseDownLink,
   showThumbs = true,
   highlightedWorksNav = false,
+  descriptiveCardSlug,
 }: PortfolioWorksGridProps) {
   const gridRef = useRef<HTMLUListElement>(null)
   const flipStateRef = useRef<ReturnType<typeof Flip.getState> | null>(null)
@@ -165,6 +167,9 @@ export function PortfolioWorksGrid({
                 <div className="pg-item-title-bar">
                   <span className="pg-item-title-below">{w.title}</span>
                 </div>
+                {showMedia && w.slug === descriptiveCardSlug && w.summary ? (
+                  <p className="pg-item-summary">{w.summary}</p>
+                ) : null}
               </div>
             </Link>
           </li>

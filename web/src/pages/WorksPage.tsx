@@ -9,9 +9,11 @@ import {
 import { filterHighlightedWorks } from "../lib/highlightedWorks"
 import { PortfolioWorksGrid } from "../components/PortfolioWorksGrid"
 import { useWorks } from "../hooks/useWorks"
+import { useSiteLocale } from "../context/SiteLocaleContext"
+import { GEOMUSICA_LAUNCH as launch } from "../data/geomusicaLaunch"
 
 export type WorksPageProps = {
-  /** Só as 42 obras da grelha «Highlighted» do site original (/p/works). */
+  /** Obras seleccionadas, incluindo a grelha «Highlighted» do site original (/p/works). */
   highlightedOnly?: boolean
 }
 
@@ -27,6 +29,7 @@ function preventMouseFocus(e: React.MouseEvent<HTMLElement>) {
 
 export function WorksPage({ highlightedOnly = false }: WorksPageProps = {}) {
   const { works, error, loading } = useWorks()
+  const { locale } = useSiteLocale()
   const [filters, setFilters] = useState<WorksFilterState>({
     search: "",
     category: "",
@@ -37,8 +40,20 @@ export function WorksPage({ highlightedOnly = false }: WorksPageProps = {}) {
 
   const pool = useMemo(() => {
     if (!works) return null
-    return highlightedOnly ? filterHighlightedWorks(works) : works
-  }, [works, highlightedOnly])
+    const archive = highlightedOnly ? filterHighlightedWorks(works) : works
+    return [
+      {
+        slug: launch.slug,
+        title: launch[locale].title,
+        date: launch.date,
+        featuredImage: launch.image,
+        summary: launch[locale].lead,
+        normalizedSummary: { pt: launch.pt.lead, en: launch.en.lead },
+        tags: ["GeoMusica"],
+      },
+      ...archive.filter((work) => work.slug !== launch.slug),
+    ]
+  }, [works, highlightedOnly, locale])
 
   const categories = useMemo(
     () => (pool ? collectCategories(pool) : []),
@@ -269,6 +284,7 @@ export function WorksPage({ highlightedOnly = false }: WorksPageProps = {}) {
           works={visible}
           showThumbs={showThumbs}
           highlightedWorksNav={highlightedOnly}
+          descriptiveCardSlug={launch.slug}
           onMouseDownLink={preventMouseFocus}
         />
       )}
