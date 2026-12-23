@@ -1,7 +1,7 @@
 export const GEOMUSICA_LAUNCH = {
   slug: "geomusica-lancamento-2026",
   date: "2026-12-21",
-  image: "/geomusica-launch/solstice.jpg",
+  image: "/geomusica-launch/solstice.jpg?v=20261221",
   site: "https://www.geomusica.com/",
   listen: "https://www.geomusica.com/listen/",
   film: "https://youtu.be/nLdcW4fnQ_U",
