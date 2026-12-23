@@ -1,3 +1,4 @@
+import { GEOMUSICA_LAUNCH as launch } from "../data/geomusicaLaunch"
 import { GEOMUSICA_RELEASES } from "../data/geomusicaReleases"
 import type { TimelineEvent, Work } from "../types/content"
 import type { TimelinePluginData } from "./timelinePluginTypes"
@@ -57,6 +58,14 @@ export function buildTimelinePluginData(
       thumbnail: thumb,
     })
   }
+
+  buckets.geomusica ??= { name: "GeoMusica", posts: [] }
+  buckets.geomusica.posts.push({
+    title: "GeoMusica · Launch / Lançamento",
+    date: launch.date,
+    link: `${origin}/works/${launch.slug}`,
+    thumbnail: launch.image,
+  })
 
   for (const key of Object.keys(buckets)) {
     buckets[key].posts.sort(

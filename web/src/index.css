@@ -2266,3 +2266,16 @@ button.tg-filter.tg-nav-font:active {
   color: var(--text-muted);
   margin: 0.35rem 0;
 }
+
+.geomusica-launch {
+  display: grid;
+  gap: 1rem;
+  max-width: 64rem;
+  margin-block: 0 3rem;
+}
+.geomusica-launch > :is(h1, h2, p, ul) { margin: 0; }
+.geomusica-launch p { max-width: 68ch; }
+.geomusica-launch time { font-size: .9rem; }
+.geomusica-launch__lead { font-size: 1.15rem; }
+.geomusica-launch img { display: block; width: 100%; height: auto; }
+.geomusica-launch__links { padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; list-style: none; }

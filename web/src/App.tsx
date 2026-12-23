@@ -1,5 +1,7 @@
 import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes, useParams } from "react-router-dom"
+import { GeoMusicaLaunch } from "./components/GeoMusicaLaunch"
+import { GEOMUSICA_LAUNCH } from "./data/geomusicaLaunch"
 import { Layout } from "./components/Layout"
 import { AboutPage } from "./pages/AboutPage"
 import { ExportedPageRoute } from "./pages/ExportedPageRoute"
@@ -46,6 +48,7 @@ export default function App() {
           <Route path="/home" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/works" element={<WorksPage />} />
+          <Route path={`/works/${GEOMUSICA_LAUNCH.slug}`} element={<div className="page work-detail"><GeoMusicaLaunch entry /></div>} />
           <Route path="/works/:slug" element={<WorkDetailRoute />} />
           <Route path="/p/works" element={<WorksPage highlightedOnly />} />
           <Route path="/music" element={<MusicPage />} />

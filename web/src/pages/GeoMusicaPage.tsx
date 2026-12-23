@@ -1,3 +1,5 @@
+import { GeoMusicaLaunch } from "../components/GeoMusicaLaunch"
+import { GEOMUSICA_LAUNCH } from "../data/geomusicaLaunch"
 import { useSiteLocale } from "../context/SiteLocaleContext"
 import {
   GEOMUSICA_VIDEO_GROUPS,
@@ -36,9 +38,11 @@ export function GeoMusicaPage() {
 
   return (
     <div className="page work-detail geomusica-page">
+      <h1 className="geomusica-page__title">GeoMusica</h1>
+      <GeoMusicaLaunch />
       <div className="geomusica-page__layout">
         <div className="geomusica-page__text-column">
-          <h1 className="geomusica-page__title">{c.title}</h1>
+          <h2 className="geomusica-page__section-title">{GEOMUSICA_LAUNCH[locale].archive}</h2>
           <p className="geomusica-page__derivative">
             <a
               href={c.derivativeUrl}
